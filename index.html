@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>EXECR(E)ATIONS — Anime Stream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .modal-backdrop{z-index:0}.detail-card{z-index:1}.episode-link{display:block;color:#fff;text-decoration:none}
+    @media(max-width:600px){nav.mobile-open{position:absolute;top:65px;left:0;right:0;display:flex;flex-direction:column;gap:0;padding:8px 6%;background:#09090bf5;border-bottom:1px solid #ffffff1a}nav.mobile-open a{padding:14px 0}}
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">E</span><span>EXECR<span class="red">E</span>ATIONS</span></a>
+    <nav><a class="active" href="#home">Home</a><a href="#ongoing">Ongoing</a><a href="#complete">Anime Tamat</a><a href="#popular">Popular</a></nav>
+    <div class="top-actions"><button class="icon-btn" id="searchToggle" aria-label="Cari">⌕</button><button class="menu-btn" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="hero">
+      <div class="hero-shade"></div><div class="hero-content">
+        <span class="eyebrow"><i></i> ANIME DISCOVERY • OFFICIAL SOURCES ONLY</span>
+        <p class="hero-kicker">FEATURED ANIME</p><h1 id="heroTitle">Temukan cerita<br><span>favoritmu.</span></h1>
+        <p class="hero-desc" id="heroDesc">Jelajahi anime populer, rilisan terbaru, dan jadwal tayang dalam satu tempat.</p>
+        <div class="hero-meta" id="heroMeta"><span>ANIME COLLECTION</span><span>•</span><span>UPDATED AUTOMATICALLY</span></div>
+        <div class="hero-buttons"><button class="btn btn-white" id="exploreBtn">Jelajahi anime <b>↗</b></button><button class="btn btn-outline" id="heroInfo">Lihat detail</button></div>
+      </div>
+      <div class="hero-poster" id="heroPoster"></div>
+      <div class="hero-index"><span>01</span><div></div><span>DISCOVER</span></div>
+    </section>
+
+    <section class="search-panel hidden" id="searchPanel"><input id="searchInput" placeholder="Cari judul anime..." autocomplete="off"><button id="searchBtn">Cari anime ↗</button></section>
+
+    <section class="section" id="ongoing">
+      <div class="section-head"><div><p class="eyebrow">WHAT'S AIRING</p><h2>Episode terbaru <span class="red">.</span></h2><p class="section-sub">Jadwal episode yang sedang dan akan tayang.</p></div><button class="text-btn" id="refreshBtn">↻ Refresh data</button></div>
+      <div class="episode-strip" id="airingList"><div class="loading">Memuat jadwal anime...</div></div>
+    </section>
+
+    <section class="section" id="popular">
+      <div class="section-head"><div><p class="eyebrow">TRENDING NOW</p><h2>Popular anime <span class="red">.</span></h2><p class="section-sub">Pilihan anime berdasarkan popularitas komunitas.</p></div><div class="arrows"><button id="prevPopular">←</button><button id="nextPopular">→</button></div></div>
+      <div class="anime-row" id="popularList"><div class="loading">Memuat katalog anime...</div></div>
+    </section>
+
+    <section class="section" id="complete">
+      <div class="section-head"><div><p class="eyebrow">ARCHIVE • COMPLETED</p><h2>Anime lama tamat <span class="red">.</span></h2><p class="section-sub">Pencarian dan episode anime lengkap, termasuk judul lama.</p></div><button class="text-btn" id="syncArchiveBtn">↻ Sinkronkan arsip</button></div>
+      <div class="anime-row" id="archiveList"><div class="loading">Memuat arsip...</div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="eyebrow">FIND YOUR NEXT WATCH</p><h2>Jelajahi koleksi <span class="red">.</span></h2><p class="section-sub">Hingga 4.000 judul: sampai 1.000 per kategori TV, Movie, OVA, dan ONA.</p></div></div>
+      <div class="filters"><button class="filter active" data-filter="TV" data-label="TV">TV</button><button class="filter" data-filter="MOVIE" data-label="Movie">Movie</button><button class="filter" data-filter="OVA" data-label="OVA">OVA</button><button class="filter" data-filter="ONA" data-label="ONA">ONA</button></div>
+      <div class="anime-grid" id="catalogList"><div class="loading">Menyiapkan koleksi...</div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">E</span><span>EXECR<span class="red">E</span>ATIONS</span></a><p>Anime discovery experience.</p><small>Developed by <strong>Ahmad Padilah</strong> · 2026</small><small class="foot-note">Katalog metadata AniList dengan cache IndexedDB. Hak cipta anime dan materi visual tetap milik pemegang hak masing-masing.</small></footer>
+
+  <div class="modal hidden" id="detailModal"><div class="modal-backdrop" data-close="detailModal"></div><article class="detail-card"><button class="close" data-close="detailModal">×</button><div class="detail-cover" id="detailCover"></div><div class="detail-body"><p class="eyebrow">ANIME DETAILS</p><h2 id="detailTitle"></h2><div class="detail-meta" id="detailMeta"></div><p id="detailDescription"></p><div class="genres" id="detailGenres"></div><div class="detail-actions"><a class="btn btn-white hidden" id="watchBtn" target="_blank" rel="noopener noreferrer">▶ Tonton episode</a><a class="btn btn-outline" id="anilistLink" target="_blank" rel="noopener noreferrer">Info metadata ↗</a></div><div class="episodes" id="episodeArea"></div></div></article></div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body></html>
